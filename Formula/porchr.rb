@@ -6,38 +6,38 @@
 class Porchr < Formula
   desc "Run coding agent CLIs apart from their UI"
   homepage "https://github.com/porchr/porchr"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/porchr/porchr/releases/download/v0.1.0/porchr-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "3aa7b9d0d3723e6741f3cd699bc53130cb29fe6f3c971ee80fa4e0c1a4d57553"
+      url "https://github.com/porchr/porchr/releases/download/v0.1.1/porchr-0.1.1-aarch64-apple-darwin.tar.gz"
+      sha256 "d5a09e52052b2c4eb9b4b686f1927e611fee0c2e12d5616c4eebea00a710bfae"
 
       resource "porchr-ui" do
-        url "https://github.com/porchr/porchr/releases/download/v0.1.0/porchr-ui-0.1.0-aarch64-apple-darwin.tar.gz"
-        sha256 "2422d7a40126e59b01de0d9301c75b81a38e9ea506f58d02e5209748941c0c7a"
+        url "https://github.com/porchr/porchr/releases/download/v0.1.1/porchr-ui-0.1.1-aarch64-apple-darwin.tar.gz"
+        sha256 "75714809ecb7891d4e74042ba9693d5e2bfbf15810efaac278401636e93afedb"
       end
     end
     on_intel do
-      url "https://github.com/porchr/porchr/releases/download/v0.1.0/porchr-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "60aaece7791c939dc2d162cd9ecb49a85863215d9adb4ff9ddf3c03be2ea772c"
+      url "https://github.com/porchr/porchr/releases/download/v0.1.1/porchr-0.1.1-x86_64-apple-darwin.tar.gz"
+      sha256 "b8e976deccd27ae0e4eda9ab3ff1f21f4b566c56da9c8e7a96fb0dbbd71db8cd"
 
       resource "porchr-ui" do
-        url "https://github.com/porchr/porchr/releases/download/v0.1.0/porchr-ui-0.1.0-x86_64-apple-darwin.tar.gz"
-        sha256 "c70b66839cd169f0eedd5f9ba23ff604d950de628126612bb0ec1b9a3dcec761"
+        url "https://github.com/porchr/porchr/releases/download/v0.1.1/porchr-ui-0.1.1-x86_64-apple-darwin.tar.gz"
+        sha256 "c7617d40ba55bc1d812d9fbde773cb2a9dd7d25a16a5fb0a6912f6e258848406"
       end
     end
   end
 
   resource "porchr-nvim" do
-    url "https://github.com/porchr/porchr/releases/download/v0.1.0/porchr-nvim-0.1.0.tar.gz"
-    sha256 "0333eff7bbb224afa4b70fc15d01e6e6a416d3f67e3da0576e95ae3bfc98019b"
+    url "https://github.com/porchr/porchr/releases/download/v0.1.1/porchr-nvim-0.1.0.tar.gz"
+    sha256 "250282926cd585afde93fe072499f2a83ac39efa8b063cdee90964191f4a1b1a"
   end
 
   resource "porchr-code" do
-    url "https://github.com/porchr/porchr/releases/download/v0.1.0/porchr-code-0.1.0.tar.gz"
-    sha256 "f4fbe20c42c247682f7b6cb4065574c3db1701b0724bf89d415da38040efc890"
+    url "https://github.com/porchr/porchr/releases/download/v0.1.1/porchr-code-0.1.1.tar.gz"
+    sha256 "5345a869eed0b3f08a7724b55966c669b099818c7b8b7a76c2b8259f3a8a3342"
   end
 
   def install
@@ -61,7 +61,7 @@ class Porchr < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/porchr --version")
-    assert_match "0.1.0", shell_output("#{bin}/porchr-ui --version")
+    assert_match "0.1.1", shell_output("#{bin}/porchr-ui --version")
     assert_path_exists share/"porchr/plugins/porchr-nvim/porchr-plugin.toml"
     assert_path_exists share/"porchr/plugins/porchr-code/porchr-bundle.toml"
   end
